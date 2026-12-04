@@ -28,3 +28,12 @@ pnpm-debug.log*
 
 # superpowers brainstorming artifacts
 .superpowers/
+
+# Impeccable: per-developer hook consent and local overrides
+.impeccable/config.local.json
+
+# Impeccable live mode: project config is shared, session state is runtime
+.impeccable/live/*
+!.impeccable/live/config.json
+# Local AI runtime state
+.atl/

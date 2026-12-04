@@ -1,18 +1,30 @@
 ---
 import { SEO } from "astro-seo";
+import ConsentBanner from "@components/ConsentBanner.astro";
+import "../styles/global.css";
 
-interface Props {
-  title: string;
-  description: string;
-  keywords?: string;
-  ogImage?: string;
+interface Breadcrumb {
+  name: string;
+  url: string;
 }
 
-const { 
-  title, 
+interface Props {
+  /** Complete document title, including the brand. Pages own it; the layout never appends. */
+  title: string;
+  description: string;
+  ogImage?: string;
+  /** Absolute-URL breadcrumb trail. Emitted only when provided; never a #fragment. */
+  breadcrumbs?: readonly Breadcrumb[];
+  /** Extra JSON-LD blocks owned by the page (Service, FAQPage). */
+  schemas?: readonly Record<string, unknown>[];
+}
+
+const {
+  title,
   description,
-  keywords = "DJ, eventos, fiestas, matrimonios, cumpleaños, DJ Chile, DJ Maipú, DJ Santiago, animación eventos, karaoke profesional, sonido profesional, iluminación LED, DJ profesional, eventos corporativos, graduaciones, bautizos, disc jockey, zona oeste Santiago, DJ Región Metropolitana, productor musical, entretenimiento eventos, DJ matrimonios, DJ cumpleaños 2025, servicio DJ, arriendo equipos, iluminación eventos",
-  ogImage = "/djpablitodyrweb.png"
+  ogImage = "/og-image.png",
+  breadcrumbs,
+  schemas = [],
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -22,134 +34,127 @@ const ogImageURL = new URL(ogImage, Astro.site);
 const structuredData = {
   "@context": "https://schema.org",
   "@type": ["LocalBusiness", "EntertainmentBusiness"],
-  "name": "DJ Pablito Dyr Producciones",
-  "alternateName": "DJ Pablito Dyr",
-  "image": ogImageURL.toString(),
-  "description": description,
+  name: "DJ Pablito Dyr Producciones",
+  alternateName: "DJ Pablito Dyr",
+  image: ogImageURL.toString(),
+  description: description,
   "@id": Astro.site?.toString(),
-  "url": Astro.site?.toString(),
-  "telephone": "+56994296961",
-  "priceRange": "$$",
-  "address": {
+  url: Astro.site?.toString(),
+  telephone: "+56971768418",
+  priceRange: "$$",
+  address: {
     "@type": "PostalAddress",
-    "addressLocality": "Maipú",
-    "addressRegion": "Región Metropolitana",
-    "addressCountry": "CL"
+    addressLocality: "Maipú",
+    addressRegion: "Región Metropolitana",
+    addressCountry: "CL",
   },
-  "geo": {
+  geo: {
     "@type": "GeoCoordinates",
-    "latitude": "-33.5081",
-    "longitude": "-70.7656",
-    "addressCountry": "CL"
+    latitude: "-33.5081",
+    longitude: "-70.7656",
+    addressCountry: "CL",
   },
-  "openingHoursSpecification": [
+  openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
+      dayOfWeek: [
         "Monday",
         "Tuesday",
         "Wednesday",
         "Thursday",
         "Friday",
         "Saturday",
-        "Sunday"
+        "Sunday",
       ],
-      "opens": "09:00",
-      "closes": "22:00"
-    }
+      opens: "09:00",
+      closes: "22:00",
+    },
   ],
-  "sameAs": [
-    "https://www.instagram.com/dj_pablito_dyr_/",
-    "https://www.youtube.com/@DVJPD",
+  sameAs: [
+    "https://www.instagram.com/dj_dyr_producciones/",
+    "https://www.youtube.com/@VDJDP",
     "https://www.tiktok.com/@djpablitodyr",
-    "https://www.facebook.com/profile.php?id=100083210888590"
+    "https://www.facebook.com/profile.php?id=100083210888590",
   ],
-  "hasOfferCatalog": {
+  hasOfferCatalog: {
     "@type": "OfferCatalog",
-    "name": "Servicios de DJ y Animación",
-    "itemListElement": [
+    name: "Servicios de DJ y Animación",
+    itemListElement: [
       {
         "@type": "Offer",
-        "itemOffered": {
+        itemOffered: {
           "@type": "Service",
-          "name": "Pack Básico",
-          "description": "Servicio de DJ con sonido e iluminación básica"
-        }
+          name: "Pack Básico",
+          description: "Servicio de DJ con sonido e iluminación básica",
+        },
       },
       {
         "@type": "Offer",
-        "itemOffered": {
+        itemOffered: {
           "@type": "Service",
-          "name": "Pack Premium",
-          "description": "Servicio completo con DJ, karaoke, animación e iluminación profesional"
-        }
-      }
-    ]
+          name: "Pack Premium",
+          description:
+            "Servicio completo con DJ, karaoke, animación e iluminación profesional",
+        },
+      },
+    ],
   },
-  "areaServed": [
+  areaServed: [
     {
       "@type": "City",
-      "name": "Santiago",
-      "addressCountry": "CL"
+      name: "Santiago",
+      addressCountry: "CL",
     },
     {
       "@type": "City",
-      "name": "Maipú",
-      "addressCountry": "CL"
+      name: "Maipú",
+      addressCountry: "CL",
     },
     {
       "@type": "State",
-      "name": "Región Metropolitana",
-      "addressCountry": "CL"
-    }
-  ]
+      name: "Región Metropolitana",
+      addressCountry: "CL",
+    },
+  ],
 };
 
-// BreadcrumbList Schema
-const breadcrumbData = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Inicio",
-      "item": Astro.site?.toString()
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Servicios",
-      "item": `${Astro.site?.toString()}#services`
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "Contacto",
-      "item": `${Astro.site?.toString()}#contact`
-    }
-  ]
-};
+// BreadcrumbList Schema — only for pages that live in the hierarchy.
+// Absolute URLs only: Google discards breadcrumb items that point at #fragments.
+const breadcrumbData =
+  breadcrumbs && breadcrumbs.length > 0
+    ? {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: breadcrumbs.map((crumb, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: crumb.name,
+          item: crumb.url,
+        })),
+      }
+    : null;
 ---
 
 <!doctype html>
 <html lang="es-CL">
   <head>
+    <meta charset="UTF-8" />
+
     <SEO
-      title={`${title} | DJ Profesional en Chile`}
+      title={title}
       description={description}
       canonical={canonicalURL.toString()}
       openGraph={{
         basic: {
-          title: `${title} | DJ Profesional en Chile`,
-          type: "website",
+          title: title,
+          type: "business.business",
           image: ogImageURL.toString(),
-          url: canonicalURL.toString()
+          url: canonicalURL.toString(),
         },
         optional: {
           description: description,
           locale: "es_CL",
-          siteName: "DJ Pablito Dyr Producciones"
+          siteName: "DJ Pablito Dyr Producciones",
         },
         image: {
           url: ogImageURL.toString(),
@@ -157,50 +162,64 @@ const breadcrumbData = {
           type: "image/png",
           width: 1200,
           height: 630,
-          alt: "DJ Pablito Dyr - DJ Profesional en Chile"
-        }
+          alt: "DJ Pablito Dyr - DJ Profesional en Chile",
+        },
       }}
       twitter={{
         card: "summary_large_image",
         site: "@djpablitodyr",
         creator: "@djpablitodyr",
-        title: `${title} | DJ Profesional en Chile`,
+        title: title,
         description: description,
         image: ogImageURL.toString(),
-        imageAlt: "DJ Pablito Dyr - DJ Profesional en Chile"
+        imageAlt: "DJ Pablito Dyr - DJ Profesional en Chile",
       }}
       extend={{
         link: [
           { rel: "icon", href: "/favicon.webp" },
-          { rel: "sitemap", href: "/sitemap-index.xml" }
+          { rel: "sitemap", href: "/sitemap-index.xml" },
         ],
         meta: [
-          { name: "keywords", content: keywords },
           { name: "author", content: "DJ Pablito Dyr" },
-          { name: "robots", content: "index, follow" },
           { name: "googlebot", content: "index, follow" },
-          { name: "theme-color", content: "#27272a" },
+          { name: "theme-color", content: "#0c0a09" },
           { httpEquiv: "Content-Language", content: "es-CL" },
           { property: "og:locale", content: "es_CL" },
-          { property: "og:type", content: "business.business" },
           { name: "geo.region", content: "CL-RM" },
           { name: "geo.placename", content: "Maipú, Santiago" },
           { name: "geo.position", content: "-33.5081;-70.7656" },
           { name: "ICBM", content: "-33.5081, -70.7656" },
           { name: "coverage", content: "Santiago, Chile" },
           { name: "distribution", content: "global" },
-          { name: "rating", content: "general" }
+          { name: "rating", content: "general" },
         ],
       }}
     />
-    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
-    
+
     <!-- Structured Data -->
-    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
-    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbData)} />
-    
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(structuredData)}
+    />
+    {
+      breadcrumbData && (
+        <script
+          type="application/ld+json"
+          set:html={JSON.stringify(breadcrumbData)}
+        />
+      )
+    }
+    {
+      schemas.map((schema) => (
+        <script
+          type="application/ld+json"
+          set:html={JSON.stringify(schema)}
+        />
+      ))
+    }
+
     <!-- Preconnect for performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -208,17 +227,24 @@ const breadcrumbData = {
       href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:ital,wght@0,100;0,300;0,400;0,500;0,600;0,700;1,400;1,700&display=swap"
       rel="stylesheet"
     />
-    <link rel="preload" as="image" href="/logo.webp" fetchpriority="high" />
     <link rel="dns-prefetch" href="https://www.youtube.com" />
     <link rel="dns-prefetch" href="https://www.instagram.com" />
     <link rel="dns-prefetch" href="https://www.tiktok.com" />
     <link rel="preconnect" href="https://wa.me" />
   </head>
-  <body class="bg-zinc-900">
+  <body class="bg-ink">
     <slot />
     <style is:global>
       body {
       }
     </style>
+    <ConsentBanner />
+    <script>
+      import { installWhatsAppTracking } from "../lib/analytics";
+      import { initConsentBanner } from "../lib/consent";
+
+      installWhatsAppTracking();
+      initConsentBanner();
+    </script>
   </body>
 </html>

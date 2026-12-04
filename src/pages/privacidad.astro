@@ -1,0 +1,117 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Navbar from "@components/Navbar.tsx";
+import Footer from "@components/Footer.astro";
+
+const siteUrl = Astro.site?.toString() ?? "https://djpablitodyr.cl/";
+const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
+
+const breadcrumbs = [
+  { name: "Inicio", url: siteUrl },
+  { name: "Privacidad", url: pageUrl },
+];
+
+const updated = "4 de diciembre de 2026";
+
+const sections = [
+  {
+    title: "Quién trata tus datos",
+    body: [
+      "DJ Pablito Dyr Producciones, con domicilio en Maipú, Región Metropolitana, Chile. Para cualquier consulta sobre tus datos puedes escribirnos al WhatsApp +56 9 7176 8418.",
+    ],
+  },
+  {
+    title: "Qué datos se tratan",
+    body: [
+      "Medición del sitio: solo si aceptas la medición, Google Analytics 4 registra las páginas que visitas, los botones de WhatsApp en los que haces clic, el tipo del evento que eliges en el formulario y datos técnicos aproximados como navegador, dispositivo y ubicación estimada a partir de la IP. No creamos perfiles publicitarios ni usamos tus datos para publicidad.",
+      "Formulario de contacto: lo que escribes en el formulario no se guarda en este sitio. El botón arma un mensaje y lo abre en WhatsApp; desde ahí la conversación queda en WhatsApp, con las condiciones de Meta. Lo mismo ocurre con los botones de WhatsApp del resto del sitio.",
+      "Videos de Instagram: los reels de la sección de eventos son contenido embebido de Instagram. Al reproducirlos, Instagram puede usar sus propias cookies, regidas por su política y no por esta.",
+    ],
+  },
+  {
+    title: "Cookies que usamos",
+    body: [
+      "Antes de que aceptes no se carga ninguna etiqueta de medición: no hay cookies de Google en tu navegador. Si aceptas, Google Analytics escribe las cookies _ga y _ga_<identificador>, que duran 14 meses según la configuración estándar de GA4. Si rechazas, no se carga ninguna etiqueta y no se escribe ninguna cookie de medición.",
+      "Para recordar tu decisión guardamos un valor en tu navegador: una entrada en localStorage y una cookie técnica llamada djpablitodyr_consent, que dura 180 días. Ese dato no se usa para medirte ni se comparte.",
+      "No usamos cookies de publicidad, de personalización ni de redes sociales en el resto del sitio.",
+    ],
+  },
+  {
+    title: "Base de licitud y conservación",
+    body: [
+      "La base de licitud para la medición es tu consentimiento, que puedes retirar en cualquier momento. Los datos de medición se conservan en Google Analytics durante 14 meses y luego se eliminan. Las conversaciones de WhatsApp se conservan mientras dure la coordinación del evento y el plazo necesario para responder consultas.",
+    ],
+  },
+  {
+    title: "Tus derechos",
+    body: [
+      "Puedes solicitar el acceso, la rectificación, la supresión, la oposición y la portabilidad de tus datos personales escribiéndonos al WhatsApp indicado. También puedes reclamar ante la Agencia de Protección de Datos Personales de Chile.",
+    ],
+  },
+  {
+    title: "Cómo cambiar tu decisión",
+    body: [
+      "El botón “Cookies” del pie de página vuelve a abrir el aviso. Si rechazas después de haber aceptado, borramos las cookies de medición de tu navegador; para que la etiqueta deje de estar cargada, basta con recargar la página.",
+    ],
+  },
+];
+---
+
+<Layout
+  title="Política de Privacidad | DJ Pablito Dyr"
+  description="Cómo trata DJ Pablito Dyr los datos del sitio: medición con Google Analytics solo con tu consentimiento, formulario que abre WhatsApp y cookies."
+  breadcrumbs={breadcrumbs}
+>
+  <a
+    href="#main"
+    class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-control focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-black focus:uppercase focus:text-ink"
+  >
+    Saltar al contenido
+  </a>
+  <Navbar client:load />
+  <main id="main" class="pt-16 text-paper">
+    <article class="mx-auto max-w-3xl px-4 py-12 sm:px-6 md:py-20 lg:px-8">
+      <nav aria-label="Ruta de navegación" class="mb-8">
+        <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
+          <li>
+            <a
+              href="/"
+              class="rounded-control underline-offset-4 hover:text-accent-bright hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              Inicio
+            </a>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="text-paper">Privacidad</li>
+        </ol>
+      </nav>
+
+      <h1
+        class="font-display text-[clamp(2.25rem,5vw,3.5rem)] uppercase leading-[0.9] tracking-tight text-paper"
+      >
+        Política de privacidad
+      </h1>
+      <p class="mt-3 text-xs font-semibold uppercase tracking-wide text-muted">
+        Última actualización: {updated}
+      </p>
+
+      <div class="mt-10 space-y-8">
+        {
+          sections.map((section) => (
+            <section>
+              <h2 class="font-display text-2xl uppercase leading-none tracking-tight text-paper">
+                {section.title}
+              </h2>
+              <div class="mt-3 space-y-3 text-sm leading-relaxed text-paper/85">
+                {section.body.map((paragraph) => (
+                  <p class="text-pretty">{paragraph}</p>
+                ))}
+              </div>
+            </section>
+          ))
+        }
+      </div>
+    </article>
+  </main>
+  <Footer />
+</Layout>
