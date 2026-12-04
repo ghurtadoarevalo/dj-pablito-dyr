@@ -11,6 +11,11 @@ parameters. The measurement plan can change without a deploy.
 | `whatsapp_click` | Any click on `a[href^="https://wa.me/"]`, through one delegated listener | `cta_location`, `link_text`, `page_path` |
 | `generate_lead` | Contact form submitted with valid name and message | `lead_source` (`contact_form`), `event_type` |
 
+Events are only queued with consent granted. GTM replays the whole `dataLayer` when
+it loads, so a visitor who rejects and accepts later in the same session must not send
+interactions that happened while measurement was off; `pushDataLayerEvent` checks the
+stored decision and drops the event otherwise.
+
 `cta_location` is resolved in this order: an explicit `data-cta` attribute, the id of the
 section that contains the link, `header`, `footer`, then `unknown`. Values shipped today:
 `header`, `mobile-menu`, `hero`, `pack-card`, `closing-band`, `service-hero`,
