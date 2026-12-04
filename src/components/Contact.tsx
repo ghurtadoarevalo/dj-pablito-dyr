@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import SocialMedia from "./SocialMedia.tsx";
 import { EVENT_TYPES } from "../data/site";
 import { WHATSAPP_NUMBER } from "../data/services";
+import { pushDataLayerEvent, ANALYTICS_EVENTS } from "../lib/analytics";
 import { buildWhatsAppUrl } from "../lib/quote";
 
 const displayPhone = "+56 9 7176 8418";
@@ -66,6 +67,12 @@ const Contact = () => {
       }
       return;
     }
+
+    pushDataLayerEvent({
+      event: ANALYTICS_EVENTS.generateLead,
+      lead_source: "contact_form",
+      event_type: formClientEventType || "sin_definir",
+    });
 
     const opened = window.open(whatsappUrl, "_blank");
 

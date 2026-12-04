@@ -9,6 +9,7 @@ const openWhatsApp = (value: Window | null) =>
 describe("Contact form", () => {
   beforeEach(() => {
     openWhatsApp({} as Window);
+    window.dataLayer = [];
   });
 
   afterEach(() => {
@@ -86,5 +87,26 @@ describe("Contact form", () => {
     expect(
       screen.getByText(/se abre WhatsApp con tu mensaje/i),
     ).toBeInTheDocument();
+  });
+
+  it("reports a lead to dataLayer with the chosen event type", async () => {
+    const user = userEvent.setup();
+    render(<Contact />);
+
+    await user.type(screen.getByLabelText(/Nombre/i), "Camila");
+    await user.type(screen.getByLabelText(/Mensaje/i), "Consulta por un pack");
+    fireEvent.change(screen.getByLabelText(/Tipo de evento/i), {
+      target: { value: "Matrimonio" },
+    });
+
+    await user.click(
+      screen.getByRole("button", { name: /Hablemos por WhatsApp/i }),
+    );
+
+    expect(window.dataLayer).toContainEqual({
+      event: "generate_lead",
+      lead_source: "contact_form",
+      event_type: "Matrimonio",
+    });
   });
 });

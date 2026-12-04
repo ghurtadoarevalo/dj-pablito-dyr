@@ -97,6 +97,7 @@ const PlanCard = ({ plan }: PlanCardProps) => {
           href={buildPackWhatsAppUrl(plan)}
           target="_blank"
           rel="noopener noreferrer"
+          data-cta="pack-card"
           aria-label={`Elegir ${plan.title}`}
           className="mt-5 flex min-h-11 w-full items-center justify-center gap-2 rounded-control bg-accent px-4 py-2.5 text-xs font-black uppercase tracking-wide text-ink transition-colors hover:bg-accent-bright focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:inline-flex sm:w-auto"
         >

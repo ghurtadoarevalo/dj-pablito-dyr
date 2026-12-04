@@ -138,6 +138,7 @@ const Navbar = () => {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
+            data-cta="header"
             className="inline-flex min-h-11 items-center justify-center rounded-control bg-accent px-4 text-xs font-black uppercase tracking-wide text-ink transition-colors duration-snap hover:bg-accent-bright focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
           >
             Cotiza por WhatsApp
@@ -189,6 +190,7 @@ const Navbar = () => {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
+            data-cta="mobile-menu"
             className="flex min-h-11 items-center justify-center rounded-control bg-accent px-4 text-xs font-black uppercase tracking-wide text-ink"
           >
             Cotiza por WhatsApp
