@@ -1,4 +1,4 @@
-# Site Architecture — DJ Pablito Dyr
+# Site Architecture — Dyr Producciones
 
 Status: proposal. Nothing here is implemented yet.
 Scope: page hierarchy, URLs, navigation, internal linking and keyword mapping for
@@ -40,7 +40,7 @@ Later, only with real content behind it:
     └── Cuánto cuesta un DJ en Santiago (/blog/cuanto-cuesta-un-dj-en-santiago/)
 ```
 
-Not recommended: `/precios/`, `/equipamiento/` and `/sobre-pablito/`.
+Not recommended: `/precios/`, `/equipamiento/` and `/sobre-dyr/`.
 The homepage already owns prices, equipment and bio with real content. Splitting them
 creates near-duplicate pages and weakens the page that converts.
 
@@ -88,7 +88,7 @@ accents (`cumpleanos`, not `cumpleaños`), trailing slash enforced by the build.
 
 | URL | Primary | Secondary | Intent |
 | --- | --- | --- | --- |
-| `/` | `dj profesional santiago` | `dj pablito dyr`, `precio dj santiago` | Brand, head, price |
+| `/` | `dj profesional santiago` | `dyr producciones`, `precio dj santiago` | Brand, head, price |
 | `/servicios/` | `servicios de dj en santiago` | `dj para eventos santiago` | Hub |
 | `/servicios/matrimonios/` | `dj para matrimonios santiago` | `musica para matrimonio santiago`, `dj matrimonio maipu` | High intent, high value |
 | `/servicios/cumpleanos/` | `dj para cumpleanos santiago` | `dj cumpleanos adulto`, `animacion cumpleanos` | Volume |
@@ -114,12 +114,12 @@ duplicated suffix.
 
 | URL | `<title>` | `<h1>` |
 | --- | --- | --- |
-| `/` | `DJ Profesional en Santiago y Maipú \| DJ Pablito Dyr` | `DJ para tu evento en Santiago` (tagline becomes the subhead) |
-| `/servicios/` | `Servicios de DJ en Santiago \| DJ Pablito Dyr` | `Servicios de DJ, sonido e iluminación` |
-| `/servicios/matrimonios/` | `DJ para Matrimonios en Santiago \| DJ Pablito Dyr` | `DJ para matrimonios en Santiago` |
-| `/servicios/cumpleanos/` | `DJ para Cumpleaños en Santiago \| DJ Pablito Dyr` | `DJ para cumpleaños en Santiago` |
-| `/servicios/karaoke/` | `Karaoke para Eventos en Santiago \| DJ Pablito Dyr` | `Karaoke para eventos en Santiago` |
-| `/servicios/eventos-corporativos/` | `DJ para Eventos Corporativos en Santiago \| Pablito Dyr` | `DJ y sonido para eventos corporativos en Santiago` |
+| `/` | `DJ Profesional en Santiago y Maipú \| Dyr Producciones` | `DJ para tu evento en Santiago` (tagline becomes the subhead) |
+| `/servicios/` | `Servicios de DJ en Santiago \| Dyr Producciones` | `Servicios de DJ, sonido e iluminación` |
+| `/servicios/matrimonios/` | `DJ para Matrimonios en Santiago \| Dyr Producciones` | `DJ para matrimonios en Santiago` |
+| `/servicios/cumpleanos/` | `DJ para Cumpleaños en Santiago \| Dyr Producciones` | `DJ para cumpleaños en Santiago` |
+| `/servicios/karaoke/` | `Karaoke para Eventos en Santiago \| Dyr Producciones` | `Karaoke para eventos en Santiago` |
+| `/servicios/eventos-corporativos/` | `DJ para Eventos Corporativos en Santiago \| Dyr Producciones` | `DJ y sonido para eventos corporativos en Santiago` |
 | `/servicios/eventos-municipales/` | `DJ para Eventos Municipales en Santiago` | `DJ para eventos municipales en Santiago` |
 
 ## 6. Navigation spec
