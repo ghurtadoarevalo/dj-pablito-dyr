@@ -1,0 +1,365 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Navbar from "@components/Navbar.tsx";
+import Footer from "@components/Footer.astro";
+import SectionHeading from "@components/SectionHeading.astro";
+import {
+  SERVICE_PLANS,
+  type ServicePlan,
+} from "../data/services";
+import {
+  TESTIMONIALS,
+  type Testimonial,
+} from "../data/testimonials";
+import {
+  buildPackWhatsAppUrl,
+  buildWhatsAppUrl,
+  formatCLP,
+} from "../lib/quote";
+import type { ServicePage } from "../data/service-pages";
+
+interface Props {
+  page: ServicePage;
+}
+
+const { page } = Astro.props;
+
+const siteUrl = Astro.site?.toString() ?? "https://djpablitodyr.cl/";
+const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
+
+const plans = page.recommendedPlanIds
+  .map((id) => SERVICE_PLANS.find((plan) => plan.id === id))
+  .filter((plan): plan is ServicePlan => plan !== undefined);
+
+const testimonials = page.testimonialHandles
+  .map((handle) =>
+    TESTIMONIALS.find((testimonial) => testimonial.handle === handle),
+  )
+  .filter((testimonial): testimonial is Testimonial => testimonial !== undefined);
+
+const breadcrumbs = [
+  { name: "Inicio", url: siteUrl },
+  { name: "Servicios", url: new URL("/servicios/", Astro.site).toString() },
+  { name: page.breadcrumbName, url: pageUrl },
+];
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: page.h1,
+  serviceType: page.navLabel,
+  description: page.description,
+  url: pageUrl,
+  areaServed: [
+    { "@type": "City", name: "Santiago", addressCountry: "CL" },
+    { "@type": "City", name: "Maipú", addressCountry: "CL" },
+  ],
+  provider: { "@id": siteUrl },
+  offers: plans.map((plan) => ({
+    "@type": "Offer",
+    name: `Pack ${plan.title}`,
+    price: plan.price,
+    priceCurrency: "CLP",
+    availability: "https://schema.org/InStock",
+    url: pageUrl,
+  })),
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: page.faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: { "@type": "Answer", text: faq.answer },
+  })),
+};
+
+const whatsappUrl = buildWhatsAppUrl(page.whatsappMessage);
+const sectionId = `${page.slug}-titulo`;
+---
+
+<Layout
+  title={page.title}
+  description={page.description}
+  breadcrumbs={breadcrumbs}
+  schemas={[serviceSchema, faqSchema]}
+>
+  <a
+    href="#main"
+    class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-control focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-black focus:uppercase focus:text-ink"
+  >
+    Saltar al contenido
+  </a>
+  <Navbar client:load />
+  <main id="main" class="pt-16 text-paper">
+    <article aria-labelledby={sectionId} class="reveal">
+      <div class="mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-6 md:pb-14 lg:px-8">
+        <nav aria-label="Ruta de navegación" class="mb-8">
+          <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
+            <li>
+              <a
+                href="/"
+                class="rounded-control underline-offset-4 hover:text-accent-bright hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                Inicio
+              </a>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li>
+              <a
+                href="/servicios/"
+                class="rounded-control underline-offset-4 hover:text-accent-bright hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                Servicios
+              </a>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="text-paper">{page.breadcrumbName}</li>
+          </ol>
+        </nav>
+
+        <p class="text-xs font-black uppercase tracking-[0.18em] text-accent">
+          {page.navLabel}
+        </p>
+        <h1
+          id={sectionId}
+          class="mt-3 max-w-4xl break-words font-display text-[clamp(2.5rem,6vw,5rem)] uppercase leading-[0.9] tracking-tight text-paper"
+        >
+          {page.h1}
+        </h1>
+
+        <div class="mt-6 max-w-3xl space-y-4 text-sm leading-relaxed text-paper/85 sm:text-base">
+          {
+            page.intro.map((paragraph) => (
+              <p class="text-pretty">{paragraph}</p>
+            ))
+          }
+        </div>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex min-h-12 items-center justify-center rounded-control bg-accent px-6 py-3 text-sm font-black uppercase tracking-wide text-ink transition-colors duration-snap hover:bg-accent-bright focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
+          >
+            Cotiza por WhatsApp
+          </a>
+          <a
+            href="/#services"
+            class="flex min-h-12 items-center justify-center rounded-control border border-line px-6 py-3 text-sm font-bold text-paper transition-colors duration-snap hover:border-accent hover:text-accent-bright focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            Ver todos los packs
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <section
+      aria-labelledby="incluye-title"
+      class="border-t border-line bg-ink py-12 md:py-20"
+    >
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          id="incluye-title"
+          title="Qué incluye"
+          lead="Lo que llevamos a este tipo de evento, con lo que ya está incluido en cada pack."
+        />
+        <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {
+            page.includes.map((item) => (
+              <li class="flex gap-3 rounded-card border border-line bg-surface p-4 text-sm leading-relaxed text-paper/85">
+                <span class="mt-0.5 text-accent" aria-hidden="true">
+                  ✓
+                </span>
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section
+      aria-labelledby="packs-title"
+      class="border-t border-line bg-ink py-12 md:py-20"
+    >
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          id="packs-title"
+          title="Packs recomendados"
+          lead="Dos opciones que calzan con este evento. El detalle de los cinco packs está en la portada."
+        />
+        <div class="grid gap-4 md:grid-cols-2">
+          {
+            plans.map((plan) => (
+              <div class="flex h-full flex-col rounded-card border border-line bg-surface p-5">
+                <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <h3 class="font-display text-2xl uppercase leading-none tracking-tight text-paper">
+                    {plan.title}
+                  </h3>
+                  <p class="font-display text-2xl leading-none text-accent">
+                    {formatCLP(plan.price)}
+                  </p>
+                </div>
+                <p class="mt-2 text-xs font-semibold uppercase tracking-wide text-muted">
+                  {plan.hours} horas · {plan.highlights.join(" · ")}
+                </p>
+                <p class="mt-3 text-sm leading-relaxed text-paper/80">
+                  {plan.description}
+                </p>
+                <div class="mt-5 flex flex-wrap gap-3 pt-1">
+                  <a
+                    href={buildPackWhatsAppUrl(plan)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex min-h-11 items-center rounded-control border border-accent/50 px-4 text-xs font-black uppercase tracking-wide text-accent-bright transition-colors hover:border-accent hover:bg-accent/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  >
+                    Cotizar {plan.title}
+                  </a>
+                  <a
+                    href="/#services"
+                    class="flex min-h-11 items-center text-xs font-bold text-muted underline-offset-4 hover:text-paper hover:underline"
+                  >
+                    Ver qué incluye
+                  </a>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+        <p class="mt-6 text-xs leading-relaxed text-muted">
+          Todos los packs incluyen playlist personalizada, amplificación
+          profesional y 2 pantallas LED con el nombre del festejado. El precio
+          final depende de la fecha, la comuna y las horas.
+        </p>
+      </div>
+    </section>
+
+    {
+      page.reel && (
+        <section
+          aria-labelledby="reel-title"
+          class="border-t border-line bg-ink py-12 md:py-20"
+        >
+          <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <SectionHeading
+              id="reel-title"
+              title="Así se ve"
+              lead={page.reel.caption}
+            />
+            <div class="max-w-sm">
+              <iframe
+                src={`https://www.instagram.com/reel/${page.reel.code}/embed/`}
+                title={page.reel.title}
+                class="h-[420px] w-full rounded-card border border-line bg-surface"
+                loading="lazy"
+                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture"
+              />
+            </div>
+          </div>
+        </section>
+      )
+    }
+
+    {
+      testimonials.length > 0 && (
+        <section
+          aria-labelledby="testimonios-title"
+          class="border-t border-line bg-ink py-12 md:py-20"
+        >
+          <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <SectionHeading
+              id="testimonios-title"
+              title="Lo que dicen"
+              lead="Comentarios reales de nuestro Instagram."
+            />
+            <ul class="grid gap-4 md:grid-cols-2">
+              {testimonials.map((testimonial) => (
+                <li class="rounded-card border border-line bg-surface p-5">
+                  <p class="text-sm leading-relaxed text-paper/85 text-pretty">
+                    “{testimonial.quote}”
+                  </p>
+                  <p class="mt-4 text-xs font-semibold text-muted">
+                    {testimonial.handle} · {testimonial.context}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )
+    }
+
+    <section
+      aria-labelledby="faq-page-title"
+      class="border-t border-line bg-ink py-12 md:py-20"
+    >
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          id="faq-page-title"
+          title="Preguntas frecuentes"
+          lead="Las dudas que aparecen antes de reservar este tipo de evento."
+        />
+        <div class="max-w-3xl space-y-3">
+          {
+            page.faqs.map((faq) => (
+              <details class="group rounded-card border border-line bg-surface">
+                <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 p-5 text-sm font-bold text-paper">
+                  {faq.question}
+                  <span
+                    class="text-accent transition-transform duration-snap group-open:rotate-180"
+                    aria-hidden="true"
+                  >
+                    ▾
+                  </span>
+                </summary>
+                <p class="px-5 pb-5 text-sm leading-relaxed text-muted text-pretty">
+                  {faq.answer}
+                </p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section
+      aria-labelledby="cierre-title"
+      class="border-t border-line bg-ink py-12 md:py-16"
+    >
+      <div class="mx-auto flex max-w-7xl flex-col items-start gap-6 px-4 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+        <div>
+          <h2
+            id="cierre-title"
+            class="font-display text-3xl uppercase leading-[0.9] tracking-tight text-paper sm:text-4xl"
+          >
+            Hablemos de tu evento
+          </h2>
+          <p class="mt-2 max-w-xl text-sm leading-relaxed text-muted">
+            Cuéntanos fecha, comuna y cuántas horas imaginas. Te respondemos con
+            el pack que calza y el precio exacto.
+          </p>
+        </div>
+        <div class="flex flex-col gap-3 sm:flex-row">
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex min-h-12 items-center justify-center rounded-control bg-accent px-6 py-3 text-sm font-black uppercase tracking-wide text-ink transition-colors duration-snap hover:bg-accent-bright focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
+          >
+            Cotiza por WhatsApp
+          </a>
+          <a
+            href="/#contact"
+            class="flex min-h-12 items-center justify-center rounded-control border border-line px-6 py-3 text-sm font-bold text-paper transition-colors duration-snap hover:border-accent hover:text-accent-bright focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            Escribir por el formulario
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

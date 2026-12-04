@@ -1,0 +1,132 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Navbar from "@components/Navbar.tsx";
+import Footer from "@components/Footer.astro";
+import { SERVICE_PAGES } from "../../data/service-pages";
+import { buildWhatsAppUrl } from "../../lib/quote";
+
+const siteUrl = Astro.site?.toString() ?? "https://djpablitodyr.cl/";
+const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
+
+const summaries: Record<string, string> = {
+  matrimonios: "Ceremonia, cóctel y fiesta con una sola productora.",
+  cumpleanos: "La pista llena desde la torta hasta el final.",
+  karaoke: "Dos micrófonos, videos y animación que conduce la lista.",
+  "eventos-corporativos":
+    "Volumen de conversación durante la cena, fiesta después.",
+  "eventos-municipales":
+    "Montaje en teatros, plazas y espacios comunales.",
+};
+
+const breadcrumbs = [
+  { name: "Inicio", url: siteUrl },
+  { name: "Servicios", url: pageUrl },
+];
+
+const listSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Servicios de DJ en Santiago",
+  itemListElement: SERVICE_PAGES.map((page, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: page.h1,
+    url: new URL(`/servicios/${page.slug}/`, Astro.site).toString(),
+  })),
+};
+
+const whatsappUrl = buildWhatsAppUrl(
+  "Hola, quiero cotizar un evento en Santiago.",
+);
+---
+
+<Layout
+  title="Servicios de DJ en Santiago | DJ Pablito Dyr"
+  description="Servicios de DJ, sonido e iluminación en Santiago y Maipú: matrimonios, cumpleaños, karaoke, eventos corporativos y municipales."
+  breadcrumbs={breadcrumbs}
+  schemas={[listSchema]}
+>
+  <a
+    href="#main"
+    class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-control focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-black focus:uppercase focus:text-ink"
+  >
+    Saltar al contenido
+  </a>
+  <Navbar client:load />
+  <main id="main" class="pt-16 text-paper">
+    <section aria-labelledby="servicios-title" class="reveal">
+      <div class="mx-auto max-w-7xl px-4 pb-12 pt-8 sm:px-6 md:pb-16 lg:px-8">
+        <nav aria-label="Ruta de navegación" class="mb-8">
+          <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
+            <li>
+              <a
+                href="/"
+                class="rounded-control underline-offset-4 hover:text-accent-bright hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                Inicio
+              </a>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="text-paper">Servicios</li>
+          </ol>
+        </nav>
+
+        <h1
+          id="servicios-title"
+          class="max-w-4xl break-words font-display text-[clamp(2.5rem,6vw,5rem)] uppercase leading-[0.9] tracking-tight text-paper"
+        >
+          Servicios de DJ, sonido e iluminación
+        </h1>
+        <p class="mt-5 max-w-2xl text-sm leading-relaxed text-paper/85 sm:text-base">
+          Cubrimos matrimonios, cumpleaños, karaoke, eventos corporativos y
+          eventos municipales en Santiago y Maipú. En todos, lo mismo: una sola
+          productora, playlist personalizada, sonido JBL e iluminación LED con
+          dos pantallas que llevan el nombre del festejado.
+        </p>
+
+        <ul class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {
+            SERVICE_PAGES.map((page) => (
+              <li>
+                <a
+                  href={`/servicios/${page.slug}/`}
+                  class="group flex h-full flex-col rounded-card border border-line bg-surface p-5 transition-colors duration-snap hover:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  <span class="font-display text-2xl uppercase leading-none tracking-tight text-paper">
+                    {page.navLabel}
+                  </span>
+                  <span class="mt-2 text-sm leading-relaxed text-muted">
+                    {summaries[page.slug]}
+                  </span>
+                  <span
+                    class="mt-5 text-xs font-black uppercase tracking-wide text-accent transition-colors group-hover:text-accent-bright"
+                    aria-hidden="true"
+                  >
+                    Ver detalle →
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="mt-10">
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-12 items-center justify-center rounded-control bg-accent px-6 py-3 text-sm font-black uppercase tracking-wide text-ink transition-colors duration-snap hover:bg-accent-bright focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
+          >
+            Cotiza por WhatsApp
+          </a>
+        </div>
+
+        <p class="mt-6 max-w-2xl text-xs leading-relaxed text-muted">
+          ¿No sabes qué pack te sirve? Cuéntanos la fecha, la comuna y cuántas
+          horas imaginas, y te respondemos con el que calza.
+        </p>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

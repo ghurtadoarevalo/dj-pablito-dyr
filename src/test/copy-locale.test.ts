@@ -4,7 +4,8 @@ import { describe, expect, it } from "vitest";
 
 // Visitor-facing copy is Chilean Spanish (es-CL), which uses tuteo, never voseo.
 // Testimonials in src/data quote real Instagram comments and are out of scope.
-const ROOTS = ["src/components", "src/layouts", "src/pages"];
+const ROOTS = ["src/components", "src/layouts", "src/pages", "src/data"];
+const EXCLUDED = ["src/data/testimonials.ts"];
 const VOSEO = [
   /\bvos\b/i,
   /\bpodés\b/i,
@@ -45,6 +46,7 @@ describe("copy locale", () => {
     const offenders: string[] = [];
     for (const file of ROOTS.flatMap(files)) {
       if (!/\.(astro|tsx?)$/.test(file)) continue;
+      if (EXCLUDED.includes(file)) continue;
       const text = readFileSync(file, "utf8");
       for (const pattern of VOSEO) {
         const match = text.match(pattern);
