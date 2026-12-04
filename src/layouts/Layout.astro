@@ -2,11 +2,21 @@
 import { SEO } from "astro-seo";
 import "../styles/global.css";
 
+interface Breadcrumb {
+  name: string;
+  url: string;
+}
+
 interface Props {
+  /** Complete document title, including the brand. Pages own it; the layout never appends. */
   title: string;
   description: string;
   keywords?: string;
   ogImage?: string;
+  /** Absolute-URL breadcrumb trail. Emitted only when provided; never a #fragment. */
+  breadcrumbs?: readonly Breadcrumb[];
+  /** Extra JSON-LD blocks owned by the page (Service, FAQPage). */
+  schemas?: readonly Record<string, unknown>[];
 }
 
 const {
@@ -14,6 +24,8 @@ const {
   description,
   keywords = "DJ, eventos, fiestas, matrimonios, cumpleaños, DJ Chile, DJ Maipú, DJ Santiago, animación eventos, karaoke profesional, sonido profesional, iluminación LED, DJ profesional, eventos corporativos, graduaciones, bautizos, disc jockey, zona oeste Santiago, DJ Región Metropolitana, productor musical, entretenimiento eventos, DJ matrimonios, DJ cumpleaños 2025, servicio DJ, arriendo equipos, iluminación eventos",
   ogImage = "/og-image.png",
+  breadcrumbs,
+  schemas = [],
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -107,31 +119,21 @@ const structuredData = {
   ],
 };
 
-// BreadcrumbList Schema
-const breadcrumbData = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    {
-      "@type": "ListItem",
-      position: 1,
-      name: "Inicio",
-      item: Astro.site?.toString(),
-    },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "Servicios",
-      item: `${Astro.site?.toString()}#services`,
-    },
-    {
-      "@type": "ListItem",
-      position: 3,
-      name: "Contacto",
-      item: `${Astro.site?.toString()}#contact`,
-    },
-  ],
-};
+// BreadcrumbList Schema — only for pages that live in the hierarchy.
+// Absolute URLs only: Google discards breadcrumb items that point at #fragments.
+const breadcrumbData =
+  breadcrumbs && breadcrumbs.length > 0
+    ? {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: breadcrumbs.map((crumb, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: crumb.name,
+          item: crumb.url,
+        })),
+      }
+    : null;
 ---
 
 <!doctype html>
@@ -155,12 +157,12 @@ const breadcrumbData = {
     <!-- End Google Tag Manager -->
 
     <SEO
-      title={`${title} | DJ Profesional en Chile`}
+      title={title}
       description={description}
       canonical={canonicalURL.toString()}
       openGraph={{
         basic: {
-          title: `${title} | DJ Profesional en Chile`,
+          title: title,
           type: "website",
           image: ogImageURL.toString(),
           url: canonicalURL.toString(),
@@ -183,7 +185,7 @@ const breadcrumbData = {
         card: "summary_large_image",
         site: "@djpablitodyr",
         creator: "@djpablitodyr",
-        title: `${title} | DJ Profesional en Chile`,
+        title: title,
         description: description,
         image: ogImageURL.toString(),
         imageAlt: "DJ Pablito Dyr - DJ Profesional en Chile",
@@ -220,10 +222,22 @@ const breadcrumbData = {
       type="application/ld+json"
       set:html={JSON.stringify(structuredData)}
     />
-    <script
-      type="application/ld+json"
-      set:html={JSON.stringify(breadcrumbData)}
-    />
+    {
+      breadcrumbData && (
+        <script
+          type="application/ld+json"
+          set:html={JSON.stringify(breadcrumbData)}
+        />
+      )
+    }
+    {
+      schemas.map((schema) => (
+        <script
+          type="application/ld+json"
+          set:html={JSON.stringify(schema)}
+        />
+      ))
+    }
 
     <!-- Preconnect for performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
