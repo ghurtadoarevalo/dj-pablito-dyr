@@ -72,3 +72,7 @@ Runner: `pnpm test` (Vitest), build check `pnpm build` (`astro check && astro bu
 - **L10** Pending, outside this feature: Google Search Console verification and GA4 events are
   account-level steps, not code. The site now loads GTM, but nothing is measured until the
   domain is verified and events are defined.
+- **L11** Analytics shipped as a separate unit, after the plan: `src/lib/analytics.ts` pushes
+  `whatsapp_click` (delegated listener, `data-cta` + section resolver) and `generate_lead`
+  (contact form). 5 new tests. The GTM tag/trigger plan and the Search Console steps are in
+  `docs/analytics.md`; both require account access, so they stay human steps.
