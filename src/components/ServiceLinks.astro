@@ -1,0 +1,52 @@
+---
+import SectionHeading from "./SectionHeading.astro";
+import { SERVICE_PAGES } from "../data/service-pages";
+
+const summaries: Record<string, string> = {
+  matrimonios: "Ceremonia, cóctel y fiesta con una sola productora.",
+  cumpleanos: "La pista llena desde la torta hasta el final.",
+  karaoke: "Dos micrófonos, videos y animación que conduce la lista.",
+  "eventos-corporativos":
+    "Volumen de conversación durante la cena, fiesta después.",
+  "eventos-municipales": "Montaje en teatros, plazas y espacios comunales.",
+};
+---
+
+<section
+  id="servicios"
+  aria-labelledby="servicios-title"
+  class="reveal border-t border-line bg-ink py-12 md:py-20"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <SectionHeading
+      id="servicios-title"
+      title="Servicios por tipo de evento"
+      lead="Cada evento tiene su ritmo. Elige el tuyo y mira qué llevamos, qué pack calza y cómo se arma la música."
+    />
+    <ul class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {
+        SERVICE_PAGES.map((page) => (
+          <li>
+            <a
+              href={`/servicios/${page.slug}/`}
+              class="group flex h-full flex-col rounded-card border border-line bg-surface p-5 transition-colors duration-snap hover:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <span class="font-display text-2xl uppercase leading-none tracking-tight text-paper">
+                {page.navLabel}
+              </span>
+              <span class="mt-2 text-sm leading-relaxed text-muted">
+                {summaries[page.slug]}
+              </span>
+              <span
+                class="mt-5 text-xs font-black uppercase tracking-wide text-accent transition-colors group-hover:text-accent-bright"
+                aria-hidden="true"
+              >
+                Ver detalle →
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

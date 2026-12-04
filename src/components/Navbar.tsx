@@ -1,23 +1,34 @@
 import { useEffect, useRef, useState } from "react";
 import { IoMdClose, IoMdMenu } from "react-icons/io";
+import { buildWhatsAppUrl } from "../lib/quote";
 import SocialMedia from "./SocialMedia";
 
-const navigationLinks = [
-  { label: "Inicio", href: "#home" },
-  { label: "Mixes", href: "#mixing" },
-  { label: "Precios", href: "#services" },
-  { label: "Equipos", href: "#equipment" },
-  { label: "Eventos", href: "#eventos" },
-  { label: "Preguntas", href: "#faq" },
-  { label: "Bio", href: "#bio" },
-  { label: "Contacto", href: "#contact" },
-] as const;
+// Anchors are written as absolute paths so they also work from /servicios/*.
+// `hash` is the in-page target the scroll spy observes on the homepage.
+type NavigationLink = {
+  label: string;
+  href: string;
+  hash?: string;
+};
+
+const navigationLinks: readonly NavigationLink[] = [
+  { label: "Servicios", href: "/servicios/" },
+  { label: "Mixes", href: "/#mixing", hash: "#mixing" },
+  { label: "Precios", href: "/#services", hash: "#services" },
+  { label: "Equipos", href: "/#equipment", hash: "#equipment" },
+  { label: "Bio", href: "/#bio", hash: "#bio" },
+  { label: "Contacto", href: "/#contact", hash: "#contact" },
+];
+
+const whatsappUrl = buildWhatsAppUrl(
+  "Hola, vengo de la web. Quiero cotizar un evento.",
+);
 
 const mobileMenuId = "mobile-navigation";
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [currentRoute, setCurrentRoute] = useState("Inicio");
+  const [currentRoute, setCurrentRoute] = useState("");
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -33,11 +44,22 @@ const Navbar = () => {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [menuOpen]);
 
+  // Outside the homepage there are no sections to spy on: the current item is
+  // the section the URL belongs to.
   useEffect(() => {
+    const path = window.location.pathname;
+    if (path !== "/") {
+      if (path.startsWith("/servicios")) setCurrentRoute("Servicios");
+      return;
+    }
+
     if (!("IntersectionObserver" in window)) return;
 
     const sections = navigationLinks
-      .map((link) => document.querySelector(link.href))
+      .filter((link): link is NavigationLink & { hash: string } =>
+        Boolean(link.hash),
+      )
+      .map((link) => document.querySelector(link.hash))
       .filter((section): section is Element => section !== null);
 
     if (sections.length === 0) return;
@@ -51,9 +73,8 @@ const Navbar = () => {
         const current = visible[0];
         if (!current) return;
 
-        const link = navigationLinks.find(
-          (item) => item.href === `#${current.target.id}`,
-        );
+        const hash = `#${current.target.id}`;
+        const link = navigationLinks.find((item) => item.hash === hash);
         if (link) setCurrentRoute(link.label);
       },
       { rootMargin: "-72px 0px -55% 0px", threshold: 0 },
@@ -85,8 +106,8 @@ const Navbar = () => {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-ink/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-6 xl:px-8">
         <a
-          href="#home"
-          onClick={() => selectRoute("Inicio")}
+          href="/"
+          onClick={() => selectRoute("")}
           className="min-h-11 whitespace-nowrap py-3 text-sm font-black tracking-[0.14em] text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
           aria-label="DJ Pablito Dyr, ir al inicio"
         >
@@ -113,7 +134,14 @@ const Navbar = () => {
         </nav>
 
         <div className="hidden lg:block">
-          <SocialMedia namesRequired={false} />
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center justify-center rounded-control bg-accent px-4 text-xs font-black uppercase tracking-wide text-ink transition-colors duration-snap hover:bg-accent-bright focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
+          >
+            Cotiza por WhatsApp
+          </a>
         </div>
 
         <button
@@ -156,6 +184,16 @@ const Navbar = () => {
             ))}
           </ul>
         </nav>
+        <div className="mt-4 border-t border-line pt-3">
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex min-h-11 items-center justify-center rounded-control bg-accent px-4 text-xs font-black uppercase tracking-wide text-ink"
+          >
+            Cotiza por WhatsApp
+          </a>
+        </div>
         <div className="mt-4 border-t border-line pt-3">
           <SocialMedia namesRequired />
         </div>

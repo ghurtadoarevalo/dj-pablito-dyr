@@ -22,7 +22,7 @@ describe("Navbar mobile menu", () => {
     const menu = document.getElementById(controls!);
     expect(menu).not.toBeNull();
     for (const name of [
-      "Inicio",
+      "Servicios",
       "Mixes",
       "Precios",
       "Equipos",
@@ -30,6 +30,13 @@ describe("Navbar mobile menu", () => {
       "Contacto",
     ]) {
       expect(within(menu!).getByRole("link", { name })).toBeInTheDocument();
+    }
+
+    const links = within(menu!).getAllByRole("link");
+    const navigation = links.filter((link) => link.getAttribute("href")?.startsWith("/"));
+    expect(navigation).toHaveLength(6);
+    for (const link of navigation) {
+      expect(link.getAttribute("href")).toMatch(/^\//);
     }
 
     await user.keyboard("{Escape}");
