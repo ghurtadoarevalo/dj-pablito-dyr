@@ -1,10 +1,9 @@
-import { FaFacebook, FaInstagram, FaTiktok, FaWhatsapp } from "react-icons/fa";
+import { FaFacebook, FaInstagram, FaWhatsapp } from "react-icons/fa";
 import { FiYoutube } from "react-icons/fi";
 
 type SocialMediaName =
   | "Instagram"
   | "Youtube"
-  | "Tiktok"
   | "Whatsapp"
   | "Facebook";
 
@@ -29,15 +28,9 @@ const socialMedia: SocialMediaType[] = [
     label: "Youtube button link",
   },
   {
-    name: "Tiktok",
-    icon: <FaTiktok className="text-2xl text-accent" />,
-    url: "https://www.tiktok.com/@djpablitodyr",
-    label: "Tiktok button link",
-  },
-  {
     name: "Facebook",
     icon: <FaFacebook className="text-2xl text-accent" />,
-    url: "https://www.facebook.com/profile.php?id=100083210888590",
+    url: "https://www.facebook.com/DjDyr/",
     label: "Facebook button link",
   },
 ];
@@ -45,7 +38,6 @@ const socialMedia: SocialMediaType[] = [
 const iconComponents: Record<SocialMediaName, JSX.Element> = {
   Instagram: <FaInstagram />,
   Youtube: <FiYoutube />,
-  Tiktok: <FaTiktok />,
   Whatsapp: <FaWhatsapp />,
   Facebook: <FaFacebook />,
 };
