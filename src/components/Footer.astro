@@ -27,6 +27,28 @@ const year = new Date().getFullYear();
       </ul>
     </nav>
 
+    <nav aria-label="Privacidad" class="md:pt-6">
+      <ul class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <li>
+          <a
+            href="/privacidad/"
+            class="rounded-control underline-offset-4 transition-colors hover:text-paper hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            Política de privacidad
+          </a>
+        </li>
+        <li>
+          <button
+            type="button"
+            data-consent-open
+            class="min-h-11 rounded-control underline-offset-4 transition-colors hover:text-paper hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            Cookies
+          </button>
+        </li>
+      </ul>
+    </nav>
+
     <div class="flex flex-col items-center gap-4 md:items-end">
       <p class="text-center text-xs text-paper/60 md:text-right">
         © {year} DJ Pablito Dyr. Todos los derechos reservados.

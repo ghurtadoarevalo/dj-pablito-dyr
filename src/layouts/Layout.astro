@@ -1,5 +1,6 @@
 ---
 import { SEO } from "astro-seo";
+import ConsentBanner from "@components/ConsentBanner.astro";
 import "../styles/global.css";
 
 interface Breadcrumb {
@@ -141,21 +142,6 @@ const breadcrumbData =
   <head>
     <meta charset="UTF-8" />
 
-    <!-- Google Tag Manager -->
-    <script is:inline>
-      (function (w, d, s, l, i) {
-        w[l] = w[l] || [];
-        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-        var f = d.getElementsByTagName(s)[0],
-          j = d.createElement(s),
-          dl = l != "dataLayer" ? "&l=" + l : "";
-        j.async = true;
-        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
-        f.parentNode.insertBefore(j, f);
-      })(window, document, "script", "dataLayer", "GTM-NHJVZH6D");
-    </script>
-    <!-- End Google Tag Manager -->
-
     <SEO
       title={title}
       description={description}
@@ -252,26 +238,18 @@ const breadcrumbData =
     <link rel="preconnect" href="https://wa.me" />
   </head>
   <body class="bg-ink">
-    <!-- Google Tag Manager (noscript) -->
-    <noscript>
-      <iframe
-        src="https://www.googletagmanager.com/ns.html?id=GTM-NHJVZH6D"
-        height="0"
-        width="0"
-        style="display: none; visibility: hidden"
-        title="Google Tag Manager"
-      ></iframe>
-    </noscript>
-    <!-- End Google Tag Manager (noscript) -->
     <slot />
     <style is:global>
       body {
       }
     </style>
+    <ConsentBanner />
     <script>
       import { installWhatsAppTracking } from "../lib/analytics";
+      import { initConsentBanner } from "../lib/consent";
 
       installWhatsAppTracking();
+      initConsentBanner();
     </script>
   </body>
 </html>

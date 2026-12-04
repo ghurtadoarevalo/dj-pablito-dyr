@@ -1,0 +1,46 @@
+---
+// Non-modal consent banner. Rendered hidden: the script decides whether to show
+// it, so a returning visitor never sees a flash of it.
+---
+
+<section
+  id="consent-banner"
+  hidden
+  aria-labelledby="consent-title"
+  aria-describedby="consent-body"
+  class="fixed inset-x-3 bottom-3 z-[70] rounded-card border border-line bg-surface p-4 text-paper shadow-2xl sm:inset-x-auto sm:right-6 sm:bottom-6 sm:max-w-md sm:p-5"
+>
+  <h2
+    id="consent-title"
+    class="font-display text-xl uppercase leading-none tracking-tight text-paper"
+  >
+    Cookies y medición
+  </h2>
+  <p id="consent-body" class="mt-2 text-xs leading-relaxed text-muted">
+    Usamos Google Analytics para saber qué páginas se visitan y qué botones se
+    usan. No usamos cookies para publicidad. Puedes aceptar o rechazar la
+    medición.
+  </p>
+  <div class="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center">
+    <button
+      type="button"
+      data-consent-accept
+      class="min-h-11 rounded-control bg-accent px-5 text-xs font-black uppercase tracking-wide text-ink transition-colors duration-snap hover:bg-accent-bright focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
+    >
+      Aceptar
+    </button>
+    <button
+      type="button"
+      data-consent-reject
+      class="min-h-11 rounded-control border border-line px-5 text-xs font-bold text-paper transition-colors duration-snap hover:border-accent hover:text-accent-bright focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+    >
+      Rechazar
+    </button>
+    <a
+      href="/privacidad/"
+      class="inline-flex min-h-11 items-center text-xs font-semibold text-muted underline-offset-4 hover:text-paper hover:underline"
+    >
+      Política de privacidad
+    </a>
+  </div>
+</section>
