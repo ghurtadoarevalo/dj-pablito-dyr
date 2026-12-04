@@ -38,7 +38,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     slug: "matrimonios",
     navLabel: "Matrimonios",
     breadcrumbName: "Matrimonios",
-    title: "DJ para Matrimonios en Santiago | DJ Pablito Dyr",
+    title: "DJ para Matrimonios en Santiago | Dyr Producciones",
     h1: "DJ para matrimonios en Santiago",
     description:
       "DJ para matrimonios en Santiago y Maipú: música para la ceremonia, el cóctel y la fiesta, sonido JBL, iluminación LED y coordinación directa por WhatsApp.",
@@ -92,7 +92,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     slug: "cumpleanos",
     navLabel: "Cumpleaños",
     breadcrumbName: "Cumpleaños",
-    title: "DJ para Cumpleaños en Santiago | DJ Pablito Dyr",
+    title: "DJ para Cumpleaños en Santiago | Dyr Producciones",
     h1: "DJ para cumpleaños en Santiago",
     description:
       "DJ para cumpleaños en Santiago y Maipú: música, sonido JBL, iluminación LED, animación y pantallas con el nombre del festejado. Packs desde $150.000.",
@@ -146,7 +146,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     slug: "karaoke",
     navLabel: "Karaoke",
     breadcrumbName: "Karaoke",
-    title: "Karaoke para Eventos en Santiago | DJ Pablito Dyr",
+    title: "Karaoke para Eventos en Santiago | Dyr Producciones",
     h1: "Karaoke para eventos en Santiago",
     description:
       "Karaoke para eventos en Santiago: 2 micrófonos, videos musicales, pantalla o proyector y animación, combinado con DJ para que la fiesta no se caiga.",
@@ -201,7 +201,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     slug: "eventos-corporativos",
     navLabel: "Eventos corporativos",
     breadcrumbName: "Eventos corporativos",
-    title: "DJ para Eventos Corporativos en Santiago | Pablito Dyr",
+    title: "DJ para Eventos Corporativos en Santiago | Dyr Producciones",
     h1: "DJ y sonido para eventos corporativos en Santiago",
     description:
       "DJ y sonido para eventos corporativos en Santiago: música en volumen de conversación durante la cena, microfonía para discursos e iluminación para el cierre.",
@@ -255,7 +255,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     slug: "eventos-municipales",
     navLabel: "Eventos municipales",
     breadcrumbName: "Eventos municipales",
-    title: "DJ para Eventos Municipales en Santiago | DJ Pablito Dyr",
+    title: "DJ para Eventos Municipales en Santiago | Dyr Producciones",
     h1: "DJ para eventos municipales en Santiago",
     description:
       "DJ, sonido e iluminación para eventos municipales en Santiago: montaje en teatros, plazas y espacios comunales, con horarios y coordinación del organizador.",

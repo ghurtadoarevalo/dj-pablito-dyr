@@ -190,7 +190,7 @@ export function buildCustomQuoteMessage(result: QuoteResult): string {
       : "Sin extras";
 
   const lines = [
-    "¡Hola! Quiero cotizar un evento personalizado con DJ Pablito Dyr.",
+    "¡Hola! Quiero cotizar un evento personalizado con Dyr Producciones.",
     "",
     `Duración: ${selection.hours} horas`,
     `Extras: ${extras}`,

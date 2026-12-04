@@ -109,9 +109,9 @@ const Navbar = () => {
           href="/"
           onClick={() => selectRoute("")}
           className="min-h-11 whitespace-nowrap py-3 text-sm font-black tracking-[0.14em] text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-          aria-label="DJ Pablito Dyr, ir al inicio"
+          aria-label="Dyr Producciones, ir al inicio"
         >
-          PABLITO <span className="text-accent">DYR</span>
+          DYR <span className="text-accent">PRODUCCIONES</span>
         </a>
 
         <nav aria-label="Navegación principal" className="hidden lg:block">

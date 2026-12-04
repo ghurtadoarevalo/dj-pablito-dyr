@@ -34,7 +34,8 @@ const ogImageURL = new URL(ogImage, Astro.site);
 const structuredData = {
   "@context": "https://schema.org",
   "@type": ["LocalBusiness", "EntertainmentBusiness"],
-  name: "DJ Pablito Dyr Producciones",
+  name: "Dyr Producciones",
+  // Legacy brand, still the how people search and what the domain says.
   alternateName: "DJ Pablito Dyr",
   image: ogImageURL.toString(),
   description: description,
@@ -73,8 +74,7 @@ const structuredData = {
   sameAs: [
     "https://www.instagram.com/dj_dyr_producciones/",
     "https://www.youtube.com/@VDJDP",
-    "https://www.tiktok.com/@djpablitodyr",
-    "https://www.facebook.com/profile.php?id=100083210888590",
+    "https://www.facebook.com/DjDyr/",
   ],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
@@ -154,7 +154,7 @@ const breadcrumbData =
         optional: {
           description: description,
           locale: "es_CL",
-          siteName: "DJ Pablito Dyr Producciones",
+          siteName: "Dyr Producciones",
         },
         image: {
           url: ogImageURL.toString(),
@@ -162,25 +162,24 @@ const breadcrumbData =
           type: "image/png",
           width: 1200,
           height: 630,
-          alt: "DJ Pablito Dyr - DJ Profesional en Chile",
+          alt: "Dyr Producciones - DJ Profesional en Chile",
         },
       }}
       twitter={{
         card: "summary_large_image",
-        site: "@djpablitodyr",
-        creator: "@djpablitodyr",
         title: title,
         description: description,
         image: ogImageURL.toString(),
-        imageAlt: "DJ Pablito Dyr - DJ Profesional en Chile",
+        imageAlt: "Dyr Producciones - DJ Profesional en Chile",
       }}
       extend={{
         link: [
-          { rel: "icon", href: "/favicon.webp" },
+          { rel: "icon", href: "/favicon.png", type: "image/png" },
+          { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
           { rel: "sitemap", href: "/sitemap-index.xml" },
         ],
         meta: [
-          { name: "author", content: "DJ Pablito Dyr" },
+          { name: "author", content: "Dyr Producciones" },
           { name: "googlebot", content: "index, follow" },
           { name: "theme-color", content: "#0c0a09" },
           { httpEquiv: "Content-Language", content: "es-CL" },
@@ -229,7 +228,6 @@ const breadcrumbData =
     />
     <link rel="dns-prefetch" href="https://www.youtube.com" />
     <link rel="dns-prefetch" href="https://www.instagram.com" />
-    <link rel="dns-prefetch" href="https://www.tiktok.com" />
     <link rel="preconnect" href="https://wa.me" />
   </head>
   <body class="bg-ink">

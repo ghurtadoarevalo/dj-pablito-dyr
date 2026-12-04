@@ -1,4 +1,4 @@
-# robots.txt para DJ Pablito Dyr
+# robots.txt para Dyr Producciones
 User-agent: *
 Allow: /
 

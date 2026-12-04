@@ -169,7 +169,7 @@ const PlanComparison = () => {
           }`}
         >
           <caption className="sr-only">
-            Comparación de los packs de DJ Pablito Dyr
+            Comparación de los packs de Dyr Producciones
           </caption>
           <thead>
             <tr className="border-b border-line-strong">

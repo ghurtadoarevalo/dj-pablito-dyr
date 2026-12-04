@@ -51,7 +51,7 @@ describe("service pages", () => {
 
     for (const page of SERVICE_PAGES) {
       expect(page.title.length).toBeLessThanOrEqual(60);
-      expect(page.title).toMatch(/Pablito Dyr/);
+      expect(page.title).toMatch(/Dyr Producciones/);
       expect(page.description.length).toBeGreaterThanOrEqual(100);
       expect(page.description.length).toBeLessThanOrEqual(170);
       // The primary keyword leads the heading, so the page has one clear target.
