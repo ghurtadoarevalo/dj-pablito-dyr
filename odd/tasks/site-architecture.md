@@ -76,3 +76,9 @@ Runner: `pnpm test` (Vitest), build check `pnpm build` (`astro check && astro bu
   `whatsapp_click` (delegated listener, `data-cta` + section resolver) and `generate_lead`
   (contact form). 5 new tests. The GTM tag/trigger plan and the Search Console steps are in
   `docs/analytics.md`; both require account access, so they stay human steps.
+- **L12** Consent shipped after the plan: GTM is no longer in the HTML. `src/lib/consent.ts`
+  stores the decision (`localStorage` + first-party cookie fallback), injects the container
+  only on acceptance and deletes `_ga*` on rejection; `/privacidad/` documents the real
+  processing. 13 new tests (66 total), build 8 pages. Deviation from the earlier analytics
+  unit: the container now loads on demand, so "reject" makes zero requests to Google.
+

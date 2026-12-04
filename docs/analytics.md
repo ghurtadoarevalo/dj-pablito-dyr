@@ -63,8 +63,25 @@ Not configured yet: no verification file and no verification meta tag in the rep
 ## Consent
 
 Chile's Ley 21.719 has been in force since 1 December 2026. Analytics cookies process
-personal data, so a lawful basis is needed. The site has no consent banner today. Nothing
-in the code blocks on this; it is a decision for the owner before traffic grows.
+personal data, so the site asks first and loads nothing until the visitor accepts.
+
+- `src/components/ConsentBanner.astro` is the non-modal banner. It is rendered `hidden`, so
+  a returning visitor never sees it flash.
+- `src/lib/consent.ts` holds the decision and owns the loading: `initConsentBanner()` reads
+  the stored choice, shows the banner only when there is none, and calls `loadTagManager()`
+  only on acceptance. There is no GTM tag in the HTML: **rejecting means zero requests to
+  Google**, not a denied flag on an already-loaded container.
+- Storage is `localStorage` (`djpablitodyr:analytics-consent:v1`) with a first-party cookie
+  fallback (`djpablitodyr_consent`, 180 days) for browsers that block storage. The consent
+  cookie is functional, not measurement.
+- The footer `Cookies` button reopens the banner. Revoking writes `denied` and deletes the
+  `_ga` / `_ga_*` cookies already written; the container cannot be unloaded from a live
+  page, so a reload is the clean state.
+- `/privacidad/` describes the real processing and needs a legal review before it is
+  treated as final.
+
+If the decision needs to change later, delete the stored key and the cookie; the banner
+asks again on the next load.
 
 ## Not measured
 
