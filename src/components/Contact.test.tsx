@@ -10,6 +10,7 @@ describe("Contact form", () => {
   beforeEach(() => {
     openWhatsApp({} as Window);
     window.dataLayer = [];
+    document.cookie = "djpablitodyr_consent=granted; Max-Age=600; Path=/";
   });
 
   afterEach(() => {

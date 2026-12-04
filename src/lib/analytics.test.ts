@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   ANALYTICS_EVENTS,
   installWhatsAppTracking,
@@ -6,16 +6,47 @@ import {
   resolveCtaLocation,
 } from "./analytics";
 
+const CONSENT_COOKIE = "djpablitodyr_consent";
+
+function grantConsent(): void {
+  document.cookie = `${CONSENT_COOKIE}=granted; Max-Age=600; Path=/`;
+}
+
+function clearConsent(): void {
+  document.cookie = `${CONSENT_COOKIE}=; Max-Age=0; Path=/`;
+}
+
+let cleanup: (() => void) | null = null;
+
 describe("analytics dataLayer bridge", () => {
   beforeEach(() => {
     window.dataLayer = [];
     document.body.innerHTML = "";
+    grantConsent();
   });
 
-  it("pushes the event into dataLayer", () => {
+  afterEach(() => {
+    cleanup?.();
+    cleanup = null;
+  });
+
+  it("pushes the event into dataLayer once consent is granted", () => {
     pushDataLayerEvent({ event: "test_event", value: 1 });
 
     expect(window.dataLayer).toEqual([{ event: "test_event", value: 1 }]);
+  });
+
+  it("queues nothing before consent", () => {
+    clearConsent();
+    document.body.innerHTML = `<section id="hero"><a href="https://wa.me/56971768418">Cotiza</a></section>`;
+
+    pushDataLayerEvent({ event: "test_event" });
+    cleanup = installWhatsAppTracking(document);
+    document
+      .querySelector("a")!
+      .dispatchEvent(new MouseEvent("click", { bubbles: true }));
+
+    expect(window.dataLayer).toEqual([]);
   });
 
   it("resolves the CTA location from data-cta, section, header or footer", () => {
@@ -43,10 +74,10 @@ describe("analytics dataLayer bridge", () => {
       </section>
     `;
 
-    installWhatsAppTracking(document);
-    document.querySelector("a")!.dispatchEvent(
-      new MouseEvent("click", { bubbles: true }),
-    );
+    cleanup = installWhatsAppTracking(document);
+    document
+      .querySelector("a")!
+      .dispatchEvent(new MouseEvent("click", { bubbles: true }));
 
     expect(window.dataLayer).toHaveLength(1);
     expect(window.dataLayer?.[0]).toMatchObject({
@@ -60,10 +91,10 @@ describe("analytics dataLayer bridge", () => {
   it("ignores links that are not WhatsApp", () => {
     document.body.innerHTML = `<a href="/servicios/">Servicios</a>`;
 
-    installWhatsAppTracking(document);
-    document.querySelector("a")!.dispatchEvent(
-      new MouseEvent("click", { bubbles: true }),
-    );
+    cleanup = installWhatsAppTracking(document);
+    document
+      .querySelector("a")!
+      .dispatchEvent(new MouseEvent("click", { bubbles: true }));
 
     expect(window.dataLayer).toEqual([]);
   });

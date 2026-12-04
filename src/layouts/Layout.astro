@@ -12,7 +12,6 @@ interface Props {
   /** Complete document title, including the brand. Pages own it; the layout never appends. */
   title: string;
   description: string;
-  keywords?: string;
   ogImage?: string;
   /** Absolute-URL breadcrumb trail. Emitted only when provided; never a #fragment. */
   breadcrumbs?: readonly Breadcrumb[];
@@ -23,7 +22,6 @@ interface Props {
 const {
   title,
   description,
-  keywords = "DJ, eventos, fiestas, matrimonios, cumpleaños, DJ Chile, DJ Maipú, DJ Santiago, animación eventos, karaoke profesional, sonido profesional, iluminación LED, DJ profesional, eventos corporativos, graduaciones, bautizos, disc jockey, zona oeste Santiago, DJ Región Metropolitana, productor musical, entretenimiento eventos, DJ matrimonios, DJ cumpleaños 2025, servicio DJ, arriendo equipos, iluminación eventos",
   ogImage = "/og-image.png",
   breadcrumbs,
   schemas = [],
@@ -149,7 +147,7 @@ const breadcrumbData =
       openGraph={{
         basic: {
           title: title,
-          type: "website",
+          type: "business.business",
           image: ogImageURL.toString(),
           url: canonicalURL.toString(),
         },
@@ -182,14 +180,11 @@ const breadcrumbData =
           { rel: "sitemap", href: "/sitemap-index.xml" },
         ],
         meta: [
-          { name: "keywords", content: keywords },
           { name: "author", content: "DJ Pablito Dyr" },
-          { name: "robots", content: "index, follow" },
           { name: "googlebot", content: "index, follow" },
           { name: "theme-color", content: "#0c0a09" },
           { httpEquiv: "Content-Language", content: "es-CL" },
           { property: "og:locale", content: "es_CL" },
-          { property: "og:type", content: "business.business" },
           { name: "geo.region", content: "CL-RM" },
           { name: "geo.placename", content: "Maipú, Santiago" },
           { name: "geo.position", content: "-33.5081;-70.7656" },

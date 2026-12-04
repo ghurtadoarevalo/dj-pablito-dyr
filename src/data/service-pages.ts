@@ -307,8 +307,6 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
   },
 ];
 
-export const SERVICE_PAGE_SLUGS = SERVICE_PAGES.map((page) => page.slug);
-
 export function getServicePage(slug: string): ServicePage | undefined {
   return SERVICE_PAGES.find((page) => page.slug === slug);
 }

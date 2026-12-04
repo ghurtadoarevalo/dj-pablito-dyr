@@ -7,6 +7,8 @@
  * measurement plan can change without shipping a build.
  */
 
+import { readConsent } from "./consent";
+
 export const ANALYTICS_EVENTS = {
   whatsappClick: "whatsapp_click",
   generateLead: "generate_lead",
@@ -24,6 +26,10 @@ const WHATSAPP_LINK_SELECTOR = 'a[href^="https://wa.me/"]';
 
 export function pushDataLayerEvent(payload: DataLayerPayload): void {
   if (typeof window === "undefined") return;
+  // Nothing is queued before consent. GTM replays the whole dataLayer when it
+  // loads, so a later acceptance must not send interactions that happened while
+  // measurement was off.
+  if (readConsent() !== "granted") return;
   window.dataLayer = window.dataLayer ?? [];
   window.dataLayer.push(payload);
 }
@@ -49,8 +55,8 @@ export function resolveCtaLocation(link: Element): string {
  * One delegated listener for every WhatsApp link on the page: the header CTA,
  * the hero, each pack card, the service pages and the contact fallback.
  */
-export function installWhatsAppTracking(doc: Document = document): void {
-  doc.addEventListener("click", (event) => {
+export function installWhatsAppTracking(doc: Document = document): () => void {
+  const handler = (event: Event) => {
     const target = event.target;
     if (!(target instanceof Element)) return;
 
@@ -63,5 +69,9 @@ export function installWhatsAppTracking(doc: Document = document): void {
       link_text: (link.textContent ?? "").trim().slice(0, 80),
       page_path: doc.location.pathname,
     });
-  });
+  };
+
+  doc.addEventListener("click", handler);
+
+  return () => doc.removeEventListener("click", handler);
 }
